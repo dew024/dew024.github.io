@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>ypk graph конечно</title>
+<style>
+html,body{margin:0;height:100%;background:#f8fafc;color:#1e293b;
+font-family:"Segoe UI","Microsoft YaHei",sans-serif;}
+.opts{position:fixed;left:16px;top:12px;z-index:10;font-size:13px;color:#475569;}
+.opts label{margin-right:14px;cursor:pointer;user-select:none;}
+.legend{position:fixed;right:16px;top:12px;z-index:10;display:flex;align-items:center;gap:5px;font-size:13px;color:#475569;}
+.legend .sw{display:inline-block;width:13px;height:13px;margin-right:5px;border:1px solid #94a3b8;box-sizing:border-box;vertical-align:middle;}
+.legend .it{margin-right:7px;white-space:nowrap;}
+.meta-type{font-size:11px;fill:#64748b;}
+.meta-comments{font-size:12px;fill:#475569;}
+svg{display:block;width:100%;height:100vh;cursor:grab;}
+svg:active{cursor:grabbing;}
+</style></head><body>
+<div class="opts">
+<label><input type="checkbox" id="cbType" onchange="applyMeta()"> type</label>
+<label><input type="checkbox" id="cbComments" onchange="applyMeta()"> comments</label>
+<label><input type="checkbox" id="cbV" checked onchange="setLayout(true)"> vertical</label>
+<label><input type="checkbox" id="cbH" onchange="setLayout(false)"> horizontal</label>
+</div>
+<div class="legend">
+<span class="it"><span class="sw" style="background:rgb(225,242,232)"></span>A1</span>
+<span class="it"><span class="sw" style="background:rgb(183,223,200)"></span>A2</span>
+<span class="it"><span class="sw" style="background:rgb(250,243,215)"></span>B1</span>
+<span class="it"><span class="sw" style="background:rgb(241,223,163)"></span>B2</span>
+<span class="it"><span class="sw" style="background:rgb(247,227,227)"></span>C1</span>
+<span class="it"><span class="sw" style="background:rgb(236,197,197)"></span>C2</span>
+</div>
+<svg id="graph" viewBox="-648.3 -156.8 1324.1 976.7" xmlns="http://www.w3.org/2000/svg">
+<rect x="-1000000" y="-1000000" width="2000000" height="2000000" fill="#f8fafc"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker>
+<marker id="arrowM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker>
+</defs>
+<g id="gV">
+<path d="M -218.5 242.0 Q -332.5 330.0 -446.5 418.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>коне́ц -&gt; наконе́ц</title></path>
+<path d="M -204.3 253.1 Q -237.5 330.0 -270.7 406.9" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>коне́ц -&gt; коне́чный</title></path>
+<path d="M -60.7 451.0 Q 0.0 470.4 60.7 451.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>око́нчить &lt;-&gt; ока́нчивать</title></path>
+<path d="M -71.5 467.2 Q 0.0 550.0 71.5 632.8" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>око́нчить -&gt; оконча́ние</title></path>
+<path d="M 60.7 429.0 Q 0.0 409.6 -60.7 429.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>ока́нчивать &lt;-&gt; око́нчить</title></path>
+<path d="M 319.3 451.0 Q 380.0 470.4 440.7 451.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>зако́нчить &lt;-&gt; зака́нчивать</title></path>
+<path d="M -14.3 253.1 Q -47.5 330.0 -80.7 406.9" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>ко́нчить -&gt; око́нчить</title></path>
+<path d="M 28.5 242.0 Q 142.5 330.0 256.5 418.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>ко́нчить -&gt; зако́нчить</title></path>
+<path d="M 34.3 231.0 Q 95.0 250.4 155.7 231.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>ко́нчить &lt;-&gt; конча́ть</title></path>
+<path d="M 155.7 209.0 Q 95.0 189.6 34.3 209.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>конча́ть &lt;-&gt; ко́нчить</title></path>
+<path d="M 440.7 429.0 Q 380.0 409.6 319.3 429.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>зака́нчивать &lt;-&gt; зако́нчить</title></path>
+<path d="M -261.5 467.2 Q -190.0 550.0 -118.5 632.8" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>коне́чный -&gt; коне́чно</title></path>
+<path d="M -23.5 27.2 Q -95.0 110.0 -166.5 192.8" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>-кон- -&gt; коне́ц</title></path>
+<path d="M 0.0 36.0 Q 0.0 110.0 0.0 184.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>-кон- -&gt; ко́нчить</title></path>
+<g><title>коне́ц
+type=阳性名词
+no=1
+入度=1 出度=2
+comments=结局；结束</title>
+<circle cx="-190.0" cy="220.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="-190.0" y="226.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">阳</text>
+<text x="-146.0" y="203.0" text-anchor="start" font-size="18" fill="#0f172a">коне́ц</text>
+<text class="meta-type" x="-146.0" y="223.0" text-anchor="start">阳性名词</text>
+<text class="meta-comments" x="-146.0" y="241.0" data-y="223.0" data-dy="18" text-anchor="start">结局；结束</text>
+</g>
+<g><title>наконе́ц
+type=副词
+no=2
+入度=1 出度=0
+comments=终于</title>
+<circle cx="-475.0" cy="440.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="-475.0" y="446.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">副</text>
+<text x="-519.0" y="445.0" text-anchor="end" font-size="18" fill="#0f172a">наконе́ц</text>
+<text class="meta-type" x="-519.0" y="465.0" text-anchor="end">副词</text>
+<text class="meta-comments" x="-519.0" y="483.0" data-y="465.0" data-dy="18" text-anchor="end">终于</text>
+</g>
+<g><title>коне́чно
+type=副词
+no=1
+入度=1 出度=0
+comments=当然</title>
+<circle cx="-95.0" cy="660.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="-95.0" y="666.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">副</text>
+<text x="-95.0" y="719.0" text-anchor="middle" font-size="18" fill="#0f172a">коне́чно</text>
+<text class="meta-type" x="-95.0" y="739.0" text-anchor="middle">副词</text>
+<text class="meta-comments" x="-95.0" y="757.0" data-y="739.0" data-dy="18" text-anchor="middle">当然</text>
+</g>
+<g><title>око́нчить
+type=完成体动词
+no=2
+入度=2 出度=2
+comments=毕业；完成，结束</title>
+<circle cx="-95.0" cy="440.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="-95.0" y="446.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="-139.0" y="445.0" text-anchor="end" font-size="18" fill="#0f172a">око́нчить</text>
+<text class="meta-type" x="-139.0" y="465.0" text-anchor="end">完成体动词</text>
+<text class="meta-comments" x="-139.0" y="483.0" data-y="465.0" data-dy="18" text-anchor="end">毕业；完成，结束</text>
+</g>
+<g><title>ока́нчивать
+type=未完成体动词
+no=3
+入度=1 出度=1
+comments=毕业；完成，结束</title>
+<circle cx="95.0" cy="440.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="95.0" y="446.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="139.0" y="445.0" text-anchor="start" font-size="16" fill="#0f172a">ока́нчивать</text>
+<text class="meta-type" x="139.0" y="465.0" text-anchor="start">未完成体动词</text>
+<text class="meta-comments" x="139.0" y="483.0" data-y="465.0" data-dy="18" text-anchor="start">毕业；完成，结束</text>
+</g>
+<g><title>зако́нчить
+type=完成体动词
+no=4
+入度=2 出度=1
+comments=完成，结束</title>
+<circle cx="285.0" cy="440.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="285.0" y="446.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="285.0" y="499.0" text-anchor="middle" font-size="18" fill="#0f172a">зако́нчить</text>
+<text class="meta-type" x="285.0" y="519.0" text-anchor="middle">完成体动词</text>
+<text class="meta-comments" x="285.0" y="537.0" data-y="519.0" data-dy="18" text-anchor="middle">完成，结束</text>
+</g>
+<g><title>ко́нчить
+type=完成体动词
+no=4
+入度=2 出度=3
+comments=高潮，射精；完成，结束</title>
+<circle cx="0.0" cy="220.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="0.0" y="226.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="-44.0" y="271.0" text-anchor="end" font-size="18" fill="#0f172a">ко́нчить</text>
+<text class="meta-type" x="-44.0" y="291.0" text-anchor="end">完成体动词</text>
+<text class="meta-comments" x="-44.0" y="309.0" data-y="291.0" data-dy="18" text-anchor="end">高潮，射精；完成，结束</text>
+</g>
+<g><title>конча́ть
+type=未完成体动词
+no=4
+入度=1 出度=1
+comments=高潮，射精；完成，结束</title>
+<circle cx="190.0" cy="220.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="190.0" y="226.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="234.0" y="225.0" text-anchor="start" font-size="18" fill="#0f172a">конча́ть</text>
+<text class="meta-type" x="234.0" y="245.0" text-anchor="start">未完成体动词</text>
+<text class="meta-comments" x="234.0" y="263.0" data-y="245.0" data-dy="18" text-anchor="start">高潮，射精；完成，结束</text>
+</g>
+<g><title>зака́нчивать
+type=未完成体动词
+no=4
+入度=1 出度=1
+comments=完成，结束</title>
+<circle cx="475.0" cy="440.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="475.0" y="446.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="519.0" y="445.0" text-anchor="start" font-size="16" fill="#0f172a">зака́нчивать</text>
+<text class="meta-type" x="519.0" y="465.0" text-anchor="start">未完成体动词</text>
+<text class="meta-comments" x="519.0" y="483.0" data-y="465.0" data-dy="18" text-anchor="start">完成，结束</text>
+</g>
+<g><title>оконча́ние
+type=中性名词
+no=3
+入度=1 出度=0
+comments=结束，终止；毕业；（语法意义的）词尾</title>
+<circle cx="95.0" cy="660.0" r="32" fill="#fbf1cf" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="95.0" y="666.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">中</text>
+<text x="95.0" y="719.0" text-anchor="middle" font-size="18" fill="#0f172a">оконча́ние</text>
+<text class="meta-type" x="95.0" y="739.0" text-anchor="middle">中性名词</text>
+<text class="meta-comments" x="95.0" y="757.0" data-y="739.0" data-dy="18" text-anchor="middle">结束，终止；毕业；（语法意义的）词尾</text>
+</g>
+<g><title>коне́чный
+type=形容词
+no=4
+入度=1 出度=1
+comments=最终的；（数学意义）有限的</title>
+<circle cx="-285.0" cy="440.0" r="32" fill="#f7dede" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="-285.0" y="446.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">形</text>
+<text x="-329.0" y="491.0" text-anchor="end" font-size="18" fill="#0f172a">коне́чный</text>
+<text class="meta-type" x="-329.0" y="511.0" text-anchor="end">形容词</text>
+<text class="meta-comments" x="-329.0" y="529.0" data-y="511.0" data-dy="18" text-anchor="end">最终的；（数学意义）有限的</text>
+</g>
+<g><title>-кон-
+type=词根
+no=0
+入度=0 出度=2
+comments=末端，尽头，结束</title>
+<circle cx="0.0" cy="0.0" r="32" fill="#e3ecf9" fill-opacity="0.82" stroke="#475569" stroke-width="2.5"/>
+<text x="0.0" y="6.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">词</text>
+<text x="0.0" y="-49.0" text-anchor="middle" font-size="18" fill="#0f172a">-кон-</text>
+<text class="meta-type" x="0.0" y="-69.0" text-anchor="middle">词根</text>
+<text class="meta-comments" x="0.0" y="-87.0" data-y="-69.0" data-dy="-18" text-anchor="middle">末端，尽头，结束</text>
+</g>
+</g>
+<g id="gH" style="display:none">
+<path d="M 285.7 -195.2 Q 390.0 -297.5 494.3 -399.8" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>коне́ц -&gt; наконе́ц</title></path>
+<path d="M 294.2 -181.2 Q 390.0 -212.5 485.8 -243.8" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>коне́ц -&gt; коне́чный</title></path>
+<path d="M 509.0 -50.7 Q 492.8 0.0 509.0 50.7" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>око́нчить &lt;-&gt; ока́нчивать</title></path>
+<path d="M 550.1 -65.3 Q 650.0 0.0 749.9 65.3" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>око́нчить -&gt; оконча́ние</title></path>
+<path d="M 531.0 50.7 Q 547.2 0.0 531.0 -50.7" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>ока́нчивать &lt;-&gt; око́нчить</title></path>
+<path d="M 509.0 289.3 Q 492.8 340.0 509.0 390.7" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>зако́нчить &lt;-&gt; зака́нчивать</title></path>
+<path d="M 294.2 -11.2 Q 390.0 -42.5 485.8 -73.8" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>ко́нчить -&gt; око́нчить</title></path>
+<path d="M 285.7 25.2 Q 390.0 127.5 494.3 229.8" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>ко́нчить -&gt; зако́нчить</title></path>
+<path d="M 249.0 34.3 Q 232.8 85.0 249.0 135.7" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>ко́нчить &lt;-&gt; конча́ть</title></path>
+<path d="M 271.0 135.7 Q 287.2 85.0 271.0 34.3" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>конча́ть &lt;-&gt; ко́нчить</title></path>
+<path d="M 531.0 390.7 Q 547.2 340.0 531.0 289.3" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>зака́нчивать &lt;-&gt; зако́нчить</title></path>
+<path d="M 550.1 -235.3 Q 650.0 -170.0 749.9 -104.7" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>коне́чный -&gt; коне́чно</title></path>
+<path d="M 30.1 -19.7 Q 130.0 -85.0 229.9 -150.3" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>-кон- -&gt; коне́ц</title></path>
+<path d="M 36.0 0.0 Q 130.0 0.0 224.0 0.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>-кон- -&gt; ко́нчить</title></path>
+<g><title>коне́ц
+type=阳性名词
+no=1
+入度=1 出度=2
+comments=结局；结束</title>
+<circle cx="260.0" cy="-170.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="260.0" y="-164.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">阳</text>
+<text x="260.0" y="-219.0" text-anchor="middle" font-size="18" fill="#0f172a">коне́ц</text>
+<text class="meta-type" x="260.0" y="-239.0" text-anchor="middle">阳性名词</text>
+<text class="meta-comments" x="260.0" y="-257.0" data-y="-239.0" data-dy="-18" text-anchor="middle">结局；结束</text>
+</g>
+<g><title>наконе́ц
+type=副词
+no=2
+入度=1 出度=0
+comments=终于</title>
+<circle cx="520.0" cy="-425.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="520.0" y="-419.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">副</text>
+<text x="564.0" y="-420.0" text-anchor="start" font-size="18" fill="#0f172a">наконе́ц</text>
+<text class="meta-type" x="564.0" y="-400.0" text-anchor="start">副词</text>
+<text class="meta-comments" x="564.0" y="-382.0" data-y="-400.0" data-dy="18" text-anchor="start">终于</text>
+</g>
+<g><title>коне́чно
+type=副词
+no=1
+入度=1 出度=0
+comments=当然</title>
+<circle cx="780.0" cy="-85.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="780.0" y="-79.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">副</text>
+<text x="824.0" y="-80.0" text-anchor="start" font-size="18" fill="#0f172a">коне́чно</text>
+<text class="meta-type" x="824.0" y="-60.0" text-anchor="start">副词</text>
+<text class="meta-comments" x="824.0" y="-42.0" data-y="-60.0" data-dy="18" text-anchor="start">当然</text>
+</g>
+<g><title>око́нчить
+type=完成体动词
+no=2
+入度=2 出度=2
+comments=毕业；完成，结束</title>
+<circle cx="520.0" cy="-85.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="520.0" y="-79.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="520.0" y="-134.0" text-anchor="middle" font-size="18" fill="#0f172a">око́нчить</text>
+<text class="meta-type" x="520.0" y="-154.0" text-anchor="middle">完成体动词</text>
+<text class="meta-comments" x="520.0" y="-172.0" data-y="-154.0" data-dy="-18" text-anchor="middle">毕业；完成，结束</text>
+</g>
+<g><title>ока́нчивать
+type=未完成体动词
+no=3
+入度=1 出度=1
+comments=毕业；完成，结束</title>
+<circle cx="520.0" cy="85.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="520.0" y="91.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="520.0" y="144.0" text-anchor="middle" font-size="16" fill="#0f172a">ока́нчивать</text>
+<text class="meta-type" x="520.0" y="164.0" text-anchor="middle">未完成体动词</text>
+<text class="meta-comments" x="520.0" y="182.0" data-y="164.0" data-dy="18" text-anchor="middle">毕业；完成，结束</text>
+</g>
+<g><title>зако́нчить
+type=完成体动词
+no=4
+入度=2 出度=1
+comments=完成，结束</title>
+<circle cx="520.0" cy="255.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="520.0" y="261.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="564.0" y="260.0" text-anchor="start" font-size="18" fill="#0f172a">зако́нчить</text>
+<text class="meta-type" x="564.0" y="280.0" text-anchor="start">完成体动词</text>
+<text class="meta-comments" x="564.0" y="298.0" data-y="280.0" data-dy="18" text-anchor="start">完成，结束</text>
+</g>
+<g><title>ко́нчить
+type=完成体动词
+no=4
+入度=2 出度=3
+comments=高潮，射精；完成，结束</title>
+<circle cx="260.0" cy="0.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="260.0" y="6.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="260.0" y="-49.0" text-anchor="middle" font-size="18" fill="#0f172a">ко́нчить</text>
+<text class="meta-type" x="260.0" y="-69.0" text-anchor="middle">完成体动词</text>
+<text class="meta-comments" x="260.0" y="-87.0" data-y="-69.0" data-dy="-18" text-anchor="middle">高潮，射精；完成，结束</text>
+</g>
+<g><title>конча́ть
+type=未完成体动词
+no=4
+入度=1 出度=1
+comments=高潮，射精；完成，结束</title>
+<circle cx="260.0" cy="170.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="260.0" y="176.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="260.0" y="229.0" text-anchor="middle" font-size="18" fill="#0f172a">конча́ть</text>
+<text class="meta-type" x="260.0" y="249.0" text-anchor="middle">未完成体动词</text>
+<text class="meta-comments" x="260.0" y="267.0" data-y="249.0" data-dy="18" text-anchor="middle">高潮，射精；完成，结束</text>
+</g>
+<g><title>зака́нчивать
+type=未完成体动词
+no=4
+入度=1 出度=1
+comments=完成，结束</title>
+<circle cx="520.0" cy="425.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="520.0" y="431.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="520.0" y="484.0" text-anchor="middle" font-size="16" fill="#0f172a">зака́нчивать</text>
+<text class="meta-type" x="520.0" y="504.0" text-anchor="middle">未完成体动词</text>
+<text class="meta-comments" x="520.0" y="522.0" data-y="504.0" data-dy="18" text-anchor="middle">完成，结束</text>
+</g>
+<g><title>оконча́ние
+type=中性名词
+no=3
+入度=1 出度=0
+comments=结束，终止；毕业；（语法意义的）词尾</title>
+<circle cx="780.0" cy="85.0" r="32" fill="#fbf1cf" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="780.0" y="91.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">中</text>
+<text x="824.0" y="90.0" text-anchor="start" font-size="18" fill="#0f172a">оконча́ние</text>
+<text class="meta-type" x="824.0" y="110.0" text-anchor="start">中性名词</text>
+<text class="meta-comments" x="824.0" y="128.0" data-y="110.0" data-dy="18" text-anchor="start">结束，终止；毕业；（语法意义的）词尾</text>
+</g>
+<g><title>коне́чный
+type=形容词
+no=4
+入度=1 出度=1
+comments=最终的；（数学意义）有限的</title>
+<circle cx="520.0" cy="-255.0" r="32" fill="#f7dede" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="520.0" y="-249.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">形</text>
+<text x="550.0" y="-304.0" text-anchor="middle" font-size="18" fill="#0f172a">коне́чный</text>
+<text class="meta-type" x="550.0" y="-324.0" text-anchor="middle">形容词</text>
+<text class="meta-comments" x="550.0" y="-342.0" data-y="-324.0" data-dy="-18" text-anchor="middle">最终的；（数学意义）有限的</text>
+</g>
+<g><title>-кон-
+type=词根
+no=0
+入度=0 出度=2
+comments=末端，尽头，结束</title>
+<circle cx="0.0" cy="0.0" r="32" fill="#e3ecf9" fill-opacity="0.82" stroke="#475569" stroke-width="2.5"/>
+<text x="0.0" y="6.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">词</text>
+<text x="-44.0" y="5.0" text-anchor="end" font-size="18" fill="#0f172a">-кон-</text>
+<text class="meta-type" x="-44.0" y="25.0" text-anchor="end">词根</text>
+<text class="meta-comments" x="-44.0" y="43.0" data-y="25.0" data-dy="18" text-anchor="end">末端，尽头，结束</text>
+</g>
+</g>
+</svg>
+<script>
+var svg=document.getElementById("graph");
+var fitV={x:-648.3,y:-156.8,w:1324.1,h:976.7};
+var fitH={x:-200.0,y:-519.0,w:1300.0,h:1103.9};
+var fitBox=fitV;
+var vb={x:fitBox.x,y:fitBox.y,w:fitBox.w,h:fitBox.h};
+function setVB(){svg.setAttribute("viewBox",vb.x+" "+vb.y+" "+vb.w+" "+vb.h);}
+function ptOf(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function zoomBy(f,p){var nw=vb.w*f,nh=vb.h*f;if(nw<fitBox.w/30||nw>fitBox.w*30)return;vb.x=p.x-(p.x-vb.x)*f;vb.y=p.y-(p.y-vb.y)*f;vb.w=nw;vb.h=nh;setVB();}
+svg.addEventListener("wheel",function(e){e.preventDefault();zoomBy(e.deltaY>0?1.12:0.89,ptOf(e));},{passive:false});
+var drag=null;
+svg.addEventListener("mousedown",function(e){if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};});
+window.addEventListener("mousemove",function(e){if(!drag)return;var r=svg.getBoundingClientRect();vb.x=drag.vx-(e.clientX-drag.x)*vb.w/r.width;vb.y=drag.vy-(e.clientY-drag.y)*vb.h/r.height;setVB();});
+window.addEventListener("mouseup",function(){drag=null;});
+function setLayout(v){document.getElementById("gV").style.display=v?"":"none";document.getElementById("gH").style.display=v?"none":"";document.getElementById("cbV").checked=v;document.getElementById("cbH").checked=!v;fitBox=v?fitV:fitH;var fb=v?fitV:fitH;vb={x:fb.x,y:fb.y,w:fb.w,h:fb.h};setVB();applyMeta();}
+document.getElementById("cbV").onchange=function(){setLayout(true);};
+document.getElementById("cbH").onchange=function(){setLayout(false);};
+function applyMeta(){var t=document.getElementById("cbType").checked;var c=document.getElementById("cbComments").checked;var a=document.querySelectorAll(".meta-type"),b=document.querySelectorAll(".meta-comments");for(var i=0;i<a.length;i++)a[i].style.display=t?"":"none";for(var i=0;i<b.length;i++){b[i].style.display=c?"":"none";var base=parseFloat(b[i].getAttribute("data-y")),dy=parseFloat(b[i].getAttribute("data-dy"));b[i].setAttribute("y",t?(base+dy):base);}}
+applyMeta();
+</script></body></html>

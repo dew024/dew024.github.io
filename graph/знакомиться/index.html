@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>ypk graph знакомиться</title>
+<style>
+html,body{margin:0;height:100%;background:#f8fafc;color:#1e293b;
+font-family:"Segoe UI","Microsoft YaHei",sans-serif;}
+.opts{position:fixed;left:16px;top:12px;z-index:10;font-size:13px;color:#475569;}
+.opts label{margin-right:14px;cursor:pointer;user-select:none;}
+.legend{position:fixed;right:16px;top:12px;z-index:10;display:flex;align-items:center;gap:5px;font-size:13px;color:#475569;}
+.legend .sw{display:inline-block;width:13px;height:13px;margin-right:5px;border:1px solid #94a3b8;box-sizing:border-box;vertical-align:middle;}
+.legend .it{margin-right:7px;white-space:nowrap;}
+.meta-type{font-size:11px;fill:#64748b;}
+.meta-comments{font-size:12px;fill:#475569;}
+svg{display:block;width:100%;height:100vh;cursor:grab;}
+svg:active{cursor:grabbing;}
+</style></head><body>
+<div class="opts">
+<label><input type="checkbox" id="cbType" onchange="applyMeta()"> type</label>
+<label><input type="checkbox" id="cbComments" onchange="applyMeta()"> comments</label>
+<label><input type="checkbox" id="cbV" onchange="setLayout(true)"> vertical</label>
+<label><input type="checkbox" id="cbH" checked onchange="setLayout(false)"> horizontal</label>
+</div>
+<div class="legend">
+<span class="it"><span class="sw" style="background:rgb(225,242,232)"></span>A1</span>
+<span class="it"><span class="sw" style="background:rgb(183,223,200)"></span>A2</span>
+<span class="it"><span class="sw" style="background:rgb(250,243,215)"></span>B1</span>
+<span class="it"><span class="sw" style="background:rgb(241,223,163)"></span>B2</span>
+<span class="it"><span class="sw" style="background:rgb(247,227,227)"></span>C1</span>
+<span class="it"><span class="sw" style="background:rgb(236,197,197)"></span>C2</span>
+</div>
+<svg id="graph" viewBox="-200.0 -411.8 1106.0 826.7" xmlns="http://www.w3.org/2000/svg">
+<rect x="-1000000" y="-1000000" width="2000000" height="2000000" fill="#f8fafc"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker>
+<marker id="arrowM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker>
+</defs>
+<g id="gV" style="display:none">
+<path d="M -285.0 256.0 Q -285.0 330.0 -285.0 404.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>зна́чить -&gt; значе́ние</title></path>
+<path d="M 71.5 247.2 Q 0.0 330.0 -71.5 412.8" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>знако́мый -&gt; знако́мить</title></path>
+<path d="M 285.0 256.0 Q 285.0 330.0 285.0 404.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>знамени́тый -&gt; знамени́тость</title></path>
+<path d="M 60.7 649.0 Q 0.0 629.6 -60.7 649.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>познако́миться &lt;-&gt; знако́миться</title></path>
+<path d="M -60.7 671.0 Q 0.0 690.4 60.7 671.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>знако́миться &lt;-&gt; познако́миться</title></path>
+<path d="M -28.5 22.0 Q -142.5 110.0 -256.5 198.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>-зна- -&gt; зна́чить</title></path>
+<path d="M -14.3 33.1 Q -47.5 110.0 -80.7 186.9" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>-зна- -&gt; знать</title></path>
+<path d="M 14.3 33.1 Q 47.5 110.0 80.7 186.9" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>-зна- -&gt; знако́мый</title></path>
+<path d="M 28.5 22.0 Q 142.5 110.0 256.5 198.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>-зна- -&gt; знамени́тый</title></path>
+<path d="M -95.0 476.0 Q -95.0 550.0 -95.0 624.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>знако́мить -&gt; знако́миться</title></path>
+<path d="M -60.7 451.0 Q 0.0 470.4 60.7 451.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>знако́мить &lt;-&gt; познако́мить</title></path>
+<path d="M 60.7 429.0 Q 0.0 409.6 -60.7 429.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>познако́мить &lt;-&gt; знако́мить</title></path>
+<g><title>зна́чить
+type=未完成体动词
+no=4
+入度=1 出度=1
+comments=意味着，代表着，意思是</title>
+<circle cx="-285.0" cy="220.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="-285.0" y="226.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="-329.0" y="225.0" text-anchor="end" font-size="18" fill="#0f172a">зна́чить</text>
+<text class="meta-type" x="-329.0" y="245.0" text-anchor="end">未完成体动词</text>
+<text class="meta-comments" x="-329.0" y="263.0" data-y="245.0" data-dy="18" text-anchor="end">意味着，代表着，意思是</text>
+</g>
+<g><title>значе́ние
+type=中性名词
+no=4
+入度=1 出度=0
+comments=意思，含义，意义；（数学物理上的）值</title>
+<circle cx="-285.0" cy="440.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="-285.0" y="446.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">中</text>
+<text x="-285.0" y="499.0" text-anchor="middle" font-size="18" fill="#0f172a">значе́ние</text>
+<text class="meta-type" x="-285.0" y="519.0" text-anchor="middle">中性名词</text>
+<text class="meta-comments" x="-285.0" y="537.0" data-y="519.0" data-dy="18" text-anchor="middle">意思，含义，意义；（数学物理上的）值</text>
+</g>
+<g><title>знать
+type=未完成体动词
+no=1
+入度=1 出度=0
+comments=知道；熟悉</title>
+<circle cx="-95.0" cy="220.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="-95.0" y="226.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="-95.0" y="279.0" text-anchor="middle" font-size="18" fill="#0f172a">знать</text>
+<text class="meta-type" x="-95.0" y="299.0" text-anchor="middle">未完成体动词</text>
+<text class="meta-comments" x="-95.0" y="317.0" data-y="299.0" data-dy="18" text-anchor="middle">知道；熟悉</text>
+</g>
+<g><title>знако́мый
+type=形容词
+no=1
+入度=1 出度=1
+comments=熟悉的</title>
+<circle cx="95.0" cy="220.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="95.0" y="226.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">形</text>
+<text x="139.0" y="225.0" text-anchor="start" font-size="18" fill="#0f172a">знако́мый</text>
+<text class="meta-type" x="139.0" y="245.0" text-anchor="start">形容词</text>
+<text class="meta-comments" x="139.0" y="263.0" data-y="245.0" data-dy="18" text-anchor="start">熟悉的</text>
+</g>
+<g><title>знамени́тый
+type=形容词
+no=2
+入度=1 出度=1
+comments=（famous）著名的</title>
+<circle cx="285.0" cy="220.0" r="32" fill="#fbf1cf" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="285.0" y="226.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">形</text>
+<text x="329.0" y="225.0" text-anchor="start" font-size="16" fill="#0f172a">знамени́тый</text>
+<text class="meta-type" x="329.0" y="245.0" text-anchor="start">形容词</text>
+<text class="meta-comments" x="329.0" y="263.0" data-y="245.0" data-dy="18" text-anchor="start">（famous）著名的</text>
+</g>
+<g><title>познако́миться
+type=完成体反身动词
+no=2
+入度=1 出度=1
+comments=相识，结识；了解，熟悉</title>
+<circle cx="95.0" cy="660.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="95.0" y="666.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="139.0" y="665.0" text-anchor="start" font-size="16" fill="#0f172a">познако́миться</text>
+<text class="meta-type" x="139.0" y="685.0" text-anchor="start">完成体反身动词</text>
+<text class="meta-comments" x="139.0" y="703.0" data-y="685.0" data-dy="18" text-anchor="start">相识，结识；了解，熟悉</text>
+</g>
+<g><title>знако́миться
+type=未完成体动词
+no=2
+入度=2 出度=1
+comments=相识，结识；了解，熟悉</title>
+<circle cx="-95.0" cy="660.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="-95.0" y="666.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="-95.0" y="719.0" text-anchor="middle" font-size="16" fill="#0f172a">знако́миться</text>
+<text class="meta-type" x="-95.0" y="739.0" text-anchor="middle">未完成体动词</text>
+<text class="meta-comments" x="-95.0" y="757.0" data-y="739.0" data-dy="18" text-anchor="middle">相识，结识；了解，熟悉</text>
+</g>
+<g><title>знамени́тость
+type=阴性名词
+no=3
+入度=1 出度=0
+comments=名望，名声；名人</title>
+<circle cx="285.0" cy="440.0" r="32" fill="#e3ecf9" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="285.0" y="446.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">阴</text>
+<text x="285.0" y="499.0" text-anchor="middle" font-size="16" fill="#0f172a">знамени́тость</text>
+<text class="meta-type" x="285.0" y="519.0" text-anchor="middle">阴性名词</text>
+<text class="meta-comments" x="285.0" y="537.0" data-y="519.0" data-dy="18" text-anchor="middle">名望，名声；名人</text>
+</g>
+<g><title>-зна-
+type=词根
+no=0
+入度=0 出度=4
+comments=知道，了解，认识</title>
+<circle cx="0.0" cy="0.0" r="32" fill="#e3ecf9" fill-opacity="0.82" stroke="#475569" stroke-width="2.5"/>
+<text x="0.0" y="6.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">词</text>
+<text x="0.0" y="-49.0" text-anchor="middle" font-size="18" fill="#0f172a">-зна-</text>
+<text class="meta-type" x="0.0" y="-69.0" text-anchor="middle">词根</text>
+<text class="meta-comments" x="0.0" y="-87.0" data-y="-69.0" data-dy="-18" text-anchor="middle">知道，了解，认识</text>
+</g>
+<g><title>знако́мить
+type=未完成体动词
+no=4
+入度=2 出度=2
+comments=介绍，使熟悉</title>
+<circle cx="-95.0" cy="440.0" r="32" fill="#fbf1cf" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="-95.0" y="446.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="-139.0" y="423.0" text-anchor="end" font-size="18" fill="#0f172a">знако́мить</text>
+<text class="meta-type" x="-139.0" y="443.0" text-anchor="end">未完成体动词</text>
+<text class="meta-comments" x="-139.0" y="461.0" data-y="443.0" data-dy="18" text-anchor="end">介绍，使熟悉</text>
+</g>
+<g><title>познако́мить
+type=完成体动词
+no=4
+入度=1 出度=1
+comments=介绍，使熟悉</title>
+<circle cx="95.0" cy="440.0" r="32" fill="#f7dede" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="95.0" y="446.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="139.0" y="445.0" text-anchor="start" font-size="16" fill="#0f172a">познако́мить</text>
+<text class="meta-type" x="139.0" y="465.0" text-anchor="start">完成体动词</text>
+<text class="meta-comments" x="139.0" y="483.0" data-y="465.0" data-dy="18" text-anchor="start">介绍，使熟悉</text>
+</g>
+</g>
+<g id="gH">
+<path d="M 296.0 -255.0 Q 390.0 -255.0 484.0 -255.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>зна́чить -&gt; значе́ние</title></path>
+<path d="M 290.1 65.3 Q 390.0 0.0 489.9 -65.3" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>знако́мый -&gt; знако́мить</title></path>
+<path d="M 296.0 255.0 Q 390.0 255.0 484.0 255.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>знамени́тый -&gt; знамени́тость</title></path>
+<path d="M 791.0 50.7 Q 807.2 0.0 791.0 -50.7" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>познако́миться &lt;-&gt; знако́миться</title></path>
+<path d="M 769.0 -50.7 Q 752.8 0.0 769.0 50.7" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>знако́миться &lt;-&gt; познако́миться</title></path>
+<path d="M 25.7 -25.2 Q 130.0 -127.5 234.3 -229.8" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>-зна- -&gt; зна́чить</title></path>
+<path d="M 34.2 -11.2 Q 130.0 -42.5 225.8 -73.8" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>-зна- -&gt; знать</title></path>
+<path d="M 34.2 11.2 Q 130.0 42.5 225.8 73.8" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>-зна- -&gt; знако́мый</title></path>
+<path d="M 25.7 25.2 Q 130.0 127.5 234.3 229.8" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>-зна- -&gt; знамени́тый</title></path>
+<path d="M 556.0 -85.0 Q 650.0 -85.0 744.0 -85.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>знако́мить -&gt; знако́миться</title></path>
+<path d="M 509.0 -50.7 Q 492.8 0.0 509.0 50.7" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>знако́мить &lt;-&gt; познако́мить</title></path>
+<path d="M 531.0 50.7 Q 547.2 0.0 531.0 -50.7" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>познако́мить &lt;-&gt; знако́мить</title></path>
+<g><title>зна́чить
+type=未完成体动词
+no=4
+入度=1 出度=1
+comments=意味着，代表着，意思是</title>
+<circle cx="260.0" cy="-255.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="260.0" y="-249.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="260.0" y="-304.0" text-anchor="middle" font-size="18" fill="#0f172a">зна́чить</text>
+<text class="meta-type" x="260.0" y="-324.0" text-anchor="middle">未完成体动词</text>
+<text class="meta-comments" x="260.0" y="-342.0" data-y="-324.0" data-dy="-18" text-anchor="middle">意味着，代表着，意思是</text>
+</g>
+<g><title>значе́ние
+type=中性名词
+no=4
+入度=1 出度=0
+comments=意思，含义，意义；（数学物理上的）值</title>
+<circle cx="520.0" cy="-255.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="520.0" y="-249.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">中</text>
+<text x="564.0" y="-250.0" text-anchor="start" font-size="18" fill="#0f172a">значе́ние</text>
+<text class="meta-type" x="564.0" y="-230.0" text-anchor="start">中性名词</text>
+<text class="meta-comments" x="564.0" y="-212.0" data-y="-230.0" data-dy="18" text-anchor="start">意思，含义，意义；（数学物理上的）值</text>
+</g>
+<g><title>знать
+type=未完成体动词
+no=1
+入度=1 出度=0
+comments=知道；熟悉</title>
+<circle cx="260.0" cy="-85.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="260.0" y="-79.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="304.0" y="-80.0" text-anchor="start" font-size="18" fill="#0f172a">знать</text>
+<text class="meta-type" x="304.0" y="-60.0" text-anchor="start">未完成体动词</text>
+<text class="meta-comments" x="304.0" y="-42.0" data-y="-60.0" data-dy="18" text-anchor="start">知道；熟悉</text>
+</g>
+<g><title>знако́мый
+type=形容词
+no=1
+入度=1 出度=1
+comments=熟悉的</title>
+<circle cx="260.0" cy="85.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="260.0" y="91.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">形</text>
+<text x="260.0" y="144.0" text-anchor="middle" font-size="18" fill="#0f172a">знако́мый</text>
+<text class="meta-type" x="260.0" y="164.0" text-anchor="middle">形容词</text>
+<text class="meta-comments" x="260.0" y="182.0" data-y="164.0" data-dy="18" text-anchor="middle">熟悉的</text>
+</g>
+<g><title>знамени́тый
+type=形容词
+no=2
+入度=1 出度=1
+comments=（famous）著名的</title>
+<circle cx="260.0" cy="255.0" r="32" fill="#fbf1cf" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="260.0" y="261.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">形</text>
+<text x="260.0" y="314.0" text-anchor="middle" font-size="16" fill="#0f172a">знамени́тый</text>
+<text class="meta-type" x="260.0" y="334.0" text-anchor="middle">形容词</text>
+<text class="meta-comments" x="260.0" y="352.0" data-y="334.0" data-dy="18" text-anchor="middle">（famous）著名的</text>
+</g>
+<g><title>познако́миться
+type=完成体反身动词
+no=2
+入度=1 出度=1
+comments=相识，结识；了解，熟悉</title>
+<circle cx="780.0" cy="85.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="780.0" y="91.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="780.0" y="144.0" text-anchor="middle" font-size="16" fill="#0f172a">познако́миться</text>
+<text class="meta-type" x="780.0" y="164.0" text-anchor="middle">完成体反身动词</text>
+<text class="meta-comments" x="780.0" y="182.0" data-y="164.0" data-dy="18" text-anchor="middle">相识，结识；了解，熟悉</text>
+</g>
+<g><title>знако́миться
+type=未完成体动词
+no=2
+入度=2 出度=1
+comments=相识，结识；了解，熟悉</title>
+<circle cx="780.0" cy="-85.0" r="32" fill="#a9d9bd" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="780.0" y="-79.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="780.0" y="-134.0" text-anchor="middle" font-size="16" fill="#0f172a">знако́миться</text>
+<text class="meta-type" x="780.0" y="-154.0" text-anchor="middle">未完成体动词</text>
+<text class="meta-comments" x="780.0" y="-172.0" data-y="-154.0" data-dy="-18" text-anchor="middle">相识，结识；了解，熟悉</text>
+</g>
+<g><title>знамени́тость
+type=阴性名词
+no=3
+入度=1 出度=0
+comments=名望，名声；名人</title>
+<circle cx="520.0" cy="255.0" r="32" fill="#e3ecf9" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="520.0" y="261.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">阴</text>
+<text x="564.0" y="260.0" text-anchor="start" font-size="16" fill="#0f172a">знамени́тость</text>
+<text class="meta-type" x="564.0" y="280.0" text-anchor="start">阴性名词</text>
+<text class="meta-comments" x="564.0" y="298.0" data-y="280.0" data-dy="18" text-anchor="start">名望，名声；名人</text>
+</g>
+<g><title>-зна-
+type=词根
+no=0
+入度=0 出度=4
+comments=知道，了解，认识</title>
+<circle cx="0.0" cy="0.0" r="32" fill="#e3ecf9" fill-opacity="0.82" stroke="#475569" stroke-width="2.5"/>
+<text x="0.0" y="6.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">词</text>
+<text x="-44.0" y="5.0" text-anchor="end" font-size="18" fill="#0f172a">-зна-</text>
+<text class="meta-type" x="-44.0" y="25.0" text-anchor="end">词根</text>
+<text class="meta-comments" x="-44.0" y="43.0" data-y="25.0" data-dy="18" text-anchor="end">知道，了解，认识</text>
+</g>
+<g><title>знако́мить
+type=未完成体动词
+no=4
+入度=2 出度=2
+comments=介绍，使熟悉</title>
+<circle cx="520.0" cy="-85.0" r="32" fill="#fbf1cf" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="520.0" y="-79.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="520.0" y="-134.0" text-anchor="middle" font-size="18" fill="#0f172a">знако́мить</text>
+<text class="meta-type" x="520.0" y="-154.0" text-anchor="middle">未完成体动词</text>
+<text class="meta-comments" x="520.0" y="-172.0" data-y="-154.0" data-dy="-18" text-anchor="middle">介绍，使熟悉</text>
+</g>
+<g><title>познако́мить
+type=完成体动词
+no=4
+入度=1 出度=1
+comments=介绍，使熟悉</title>
+<circle cx="520.0" cy="85.0" r="32" fill="#f7dede" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="520.0" y="91.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="520.0" y="144.0" text-anchor="middle" font-size="16" fill="#0f172a">познако́мить</text>
+<text class="meta-type" x="520.0" y="164.0" text-anchor="middle">完成体动词</text>
+<text class="meta-comments" x="520.0" y="182.0" data-y="164.0" data-dy="18" text-anchor="middle">介绍，使熟悉</text>
+</g>
+</g>
+</svg>
+<script>
+var svg=document.getElementById("graph");
+var fitV={x:-521.0,y:-156.8,w:1009.6,h:976.7};
+var fitH={x:-200.0,y:-411.8,w:1106.0,h:826.7};
+var fitBox=fitH;
+var vb={x:fitBox.x,y:fitBox.y,w:fitBox.w,h:fitBox.h};
+function setVB(){svg.setAttribute("viewBox",vb.x+" "+vb.y+" "+vb.w+" "+vb.h);}
+function ptOf(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function zoomBy(f,p){var nw=vb.w*f,nh=vb.h*f;if(nw<fitBox.w/30||nw>fitBox.w*30)return;vb.x=p.x-(p.x-vb.x)*f;vb.y=p.y-(p.y-vb.y)*f;vb.w=nw;vb.h=nh;setVB();}
+svg.addEventListener("wheel",function(e){e.preventDefault();zoomBy(e.deltaY>0?1.12:0.89,ptOf(e));},{passive:false});
+var drag=null;
+svg.addEventListener("mousedown",function(e){if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};});
+window.addEventListener("mousemove",function(e){if(!drag)return;var r=svg.getBoundingClientRect();vb.x=drag.vx-(e.clientX-drag.x)*vb.w/r.width;vb.y=drag.vy-(e.clientY-drag.y)*vb.h/r.height;setVB();});
+window.addEventListener("mouseup",function(){drag=null;});
+function setLayout(v){document.getElementById("gV").style.display=v?"":"none";document.getElementById("gH").style.display=v?"none":"";document.getElementById("cbV").checked=v;document.getElementById("cbH").checked=!v;fitBox=v?fitV:fitH;var fb=v?fitV:fitH;vb={x:fb.x,y:fb.y,w:fb.w,h:fb.h};setVB();applyMeta();}
+document.getElementById("cbV").onchange=function(){setLayout(true);};
+document.getElementById("cbH").onchange=function(){setLayout(false);};
+function applyMeta(){var t=document.getElementById("cbType").checked;var c=document.getElementById("cbComments").checked;var a=document.querySelectorAll(".meta-type"),b=document.querySelectorAll(".meta-comments");for(var i=0;i<a.length;i++)a[i].style.display=t?"":"none";for(var i=0;i<b.length;i++){b[i].style.display=c?"":"none";var base=parseFloat(b[i].getAttribute("data-y")),dy=parseFloat(b[i].getAttribute("data-dy"));b[i].setAttribute("y",t?(base+dy):base);}}
+applyMeta();
+</script></body></html>

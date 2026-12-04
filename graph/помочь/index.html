@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>ypk graph помочь</title>
+<style>
+html,body{margin:0;height:100%;background:#f8fafc;color:#1e293b;
+font-family:"Segoe UI","Microsoft YaHei",sans-serif;}
+.opts{position:fixed;left:16px;top:12px;z-index:10;font-size:13px;color:#475569;}
+.opts label{margin-right:14px;cursor:pointer;user-select:none;}
+.legend{position:fixed;right:16px;top:12px;z-index:10;display:flex;align-items:center;gap:5px;font-size:13px;color:#475569;}
+.legend .sw{display:inline-block;width:13px;height:13px;margin-right:5px;border:1px solid #94a3b8;box-sizing:border-box;vertical-align:middle;}
+.legend .it{margin-right:7px;white-space:nowrap;}
+.meta-type{font-size:11px;fill:#64748b;}
+.meta-comments{font-size:12px;fill:#475569;}
+svg{display:block;width:100%;height:100vh;cursor:grab;}
+svg:active{cursor:grabbing;}
+</style></head><body>
+<div class="opts">
+<label><input type="checkbox" id="cbType" onchange="applyMeta()"> type</label>
+<label><input type="checkbox" id="cbComments" onchange="applyMeta()"> comments</label>
+<label><input type="checkbox" id="cbV" onchange="setLayout(true)"> vertical</label>
+<label><input type="checkbox" id="cbH" checked onchange="setLayout(false)"> horizontal</label>
+</div>
+<div class="legend">
+<span class="it"><span class="sw" style="background:rgb(225,242,232)"></span>A1</span>
+<span class="it"><span class="sw" style="background:rgb(183,223,200)"></span>A2</span>
+<span class="it"><span class="sw" style="background:rgb(250,243,215)"></span>B1</span>
+<span class="it"><span class="sw" style="background:rgb(241,223,163)"></span>B2</span>
+<span class="it"><span class="sw" style="background:rgb(247,227,227)"></span>C1</span>
+<span class="it"><span class="sw" style="background:rgb(236,197,197)"></span>C2</span>
+</div>
+<svg id="graph" viewBox="-102.0 -241.8 464.0 486.7" xmlns="http://www.w3.org/2000/svg">
+<rect x="-1000000" y="-1000000" width="2000000" height="2000000" fill="#f8fafc"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker>
+<marker id="arrowM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker>
+</defs>
+<g id="gV" style="display:none">
+<path d="M -60.7 231.0 Q 0.0 250.4 60.7 231.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>помо́чь &lt;-&gt; помога́ть</title></path>
+<path d="M -95.0 36.0 Q -95.0 110.0 -95.0 184.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>мочь -&gt; помо́чь</title></path>
+<path d="M -60.7 11.0 Q 0.0 30.4 60.7 11.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>мочь &lt;-&gt; смочь</title></path>
+<path d="M 60.7 209.0 Q 0.0 189.6 -60.7 209.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>помога́ть &lt;-&gt; помо́чь</title></path>
+<path d="M 60.7 -11.0 Q 0.0 -30.4 -60.7 -11.0" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>смочь &lt;-&gt; мочь</title></path>
+<g><title>помо́чь
+type=完成体动词
+no=1
+入度=2 出度=1
+comments=帮忙；发生作用</title>
+<circle cx="-95.0" cy="220.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="-95.0" y="226.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="-95.0" y="279.0" text-anchor="middle" font-size="18" fill="#0f172a">помо́чь</text>
+<text class="meta-type" x="-95.0" y="299.0" text-anchor="middle">完成体动词</text>
+<text class="meta-comments" x="-95.0" y="317.0" data-y="299.0" data-dy="18" text-anchor="middle">帮忙；发生作用</text>
+</g>
+<g><title>мочь
+type=未完成体动词
+no=1
+入度=1 出度=2
+comments=能，能够；可能</title>
+<circle cx="-95.0" cy="0.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="2.5"/>
+<text x="-95.0" y="6.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="-95.0" y="-49.0" text-anchor="middle" font-size="18" fill="#0f172a">мочь</text>
+<text class="meta-type" x="-95.0" y="-69.0" text-anchor="middle">未完成体动词</text>
+<text class="meta-comments" x="-95.0" y="-87.0" data-y="-69.0" data-dy="-18" text-anchor="middle">能，能够；可能</text>
+</g>
+<g><title>помога́ть
+type=未完成体动词
+no=2
+入度=1 出度=1
+comments=帮助；发生作用</title>
+<circle cx="95.0" cy="220.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="95.0" y="226.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="139.0" y="225.0" text-anchor="start" font-size="18" fill="#0f172a">помога́ть</text>
+<text class="meta-type" x="139.0" y="245.0" text-anchor="start">未完成体动词</text>
+<text class="meta-comments" x="139.0" y="263.0" data-y="245.0" data-dy="18" text-anchor="start">帮助；发生作用</text>
+</g>
+<g><title>смочь
+type=完成体动词
+no=2
+入度=1 出度=1
+comments=能，能够；可能</title>
+<circle cx="95.0" cy="0.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="95.0" y="6.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="139.0" y="5.0" text-anchor="start" font-size="18" fill="#0f172a">смочь</text>
+<text class="meta-type" x="139.0" y="25.0" text-anchor="start">完成体动词</text>
+<text class="meta-comments" x="139.0" y="43.0" data-y="25.0" data-dy="18" text-anchor="start">能，能够；可能</text>
+</g>
+</g>
+<g id="gH">
+<path d="M 249.0 -50.7 Q 232.8 0.0 249.0 50.7" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>помо́чь &lt;-&gt; помога́ть</title></path>
+<path d="M 36.0 -85.0 Q 130.0 -85.0 224.0 -85.0" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow)"><title>мочь -&gt; помо́чь</title></path>
+<path d="M -11.0 -50.7 Q -27.2 0.0 -11.0 50.7" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>мочь &lt;-&gt; смочь</title></path>
+<path d="M 271.0 50.7 Q 287.2 0.0 271.0 -50.7" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>помога́ть &lt;-&gt; помо́чь</title></path>
+<path d="M 11.0 50.7 Q 27.2 0.0 11.0 -50.7" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#arrowM)"><title>смочь &lt;-&gt; мочь</title></path>
+<g><title>помо́чь
+type=完成体动词
+no=1
+入度=2 出度=1
+comments=帮忙；发生作用</title>
+<circle cx="260.0" cy="-85.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="260.0" y="-79.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="260.0" y="-134.0" text-anchor="middle" font-size="18" fill="#0f172a">помо́чь</text>
+<text class="meta-type" x="260.0" y="-154.0" text-anchor="middle">完成体动词</text>
+<text class="meta-comments" x="260.0" y="-172.0" data-y="-154.0" data-dy="-18" text-anchor="middle">帮忙；发生作用</text>
+</g>
+<g><title>мочь
+type=未完成体动词
+no=1
+入度=1 出度=2
+comments=能，能够；可能</title>
+<circle cx="0.0" cy="-85.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="2.5"/>
+<text x="0.0" y="-79.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="0.0" y="-134.0" text-anchor="middle" font-size="18" fill="#0f172a">мочь</text>
+<text class="meta-type" x="0.0" y="-154.0" text-anchor="middle">未完成体动词</text>
+<text class="meta-comments" x="0.0" y="-172.0" data-y="-154.0" data-dy="-18" text-anchor="middle">能，能够；可能</text>
+</g>
+<g><title>помога́ть
+type=未完成体动词
+no=2
+入度=1 出度=1
+comments=帮助；发生作用</title>
+<circle cx="260.0" cy="85.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="260.0" y="91.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">未</text>
+<text x="260.0" y="144.0" text-anchor="middle" font-size="18" fill="#0f172a">помога́ть</text>
+<text class="meta-type" x="260.0" y="164.0" text-anchor="middle">未完成体动词</text>
+<text class="meta-comments" x="260.0" y="182.0" data-y="164.0" data-dy="18" text-anchor="middle">帮助；发生作用</text>
+</g>
+<g><title>смочь
+type=完成体动词
+no=2
+入度=1 出度=1
+comments=能，能够；可能</title>
+<circle cx="0.0" cy="85.0" r="32" fill="#dcf0e4" fill-opacity="0.82" stroke="#475569" stroke-width="1.5"/>
+<text x="0.0" y="91.0" text-anchor="middle" font-size="18" fill="#334155" opacity="0.75">完</text>
+<text x="0.0" y="144.0" text-anchor="middle" font-size="18" fill="#0f172a">смочь</text>
+<text class="meta-type" x="0.0" y="164.0" text-anchor="middle">完成体动词</text>
+<text class="meta-comments" x="0.0" y="182.0" data-y="164.0" data-dy="18" text-anchor="middle">能，能够；可能</text>
+</g>
+</g>
+</svg>
+<script>
+var svg=document.getElementById("graph");
+var fitV={x:-197.0,y:-156.8,w:480.0,h:536.7};
+var fitH={x:-102.0,y:-241.8,w:464.0,h:486.7};
+var fitBox=fitH;
+var vb={x:fitBox.x,y:fitBox.y,w:fitBox.w,h:fitBox.h};
+function setVB(){svg.setAttribute("viewBox",vb.x+" "+vb.y+" "+vb.w+" "+vb.h);}
+function ptOf(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+function zoomBy(f,p){var nw=vb.w*f,nh=vb.h*f;if(nw<fitBox.w/30||nw>fitBox.w*30)return;vb.x=p.x-(p.x-vb.x)*f;vb.y=p.y-(p.y-vb.y)*f;vb.w=nw;vb.h=nh;setVB();}
+svg.addEventListener("wheel",function(e){e.preventDefault();zoomBy(e.deltaY>0?1.12:0.89,ptOf(e));},{passive:false});
+var drag=null;
+svg.addEventListener("mousedown",function(e){if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};});
+window.addEventListener("mousemove",function(e){if(!drag)return;var r=svg.getBoundingClientRect();vb.x=drag.vx-(e.clientX-drag.x)*vb.w/r.width;vb.y=drag.vy-(e.clientY-drag.y)*vb.h/r.height;setVB();});
+window.addEventListener("mouseup",function(){drag=null;});
+function setLayout(v){document.getElementById("gV").style.display=v?"":"none";document.getElementById("gH").style.display=v?"none":"";document.getElementById("cbV").checked=v;document.getElementById("cbH").checked=!v;fitBox=v?fitV:fitH;var fb=v?fitV:fitH;vb={x:fb.x,y:fb.y,w:fb.w,h:fb.h};setVB();applyMeta();}
+document.getElementById("cbV").onchange=function(){setLayout(true);};
+document.getElementById("cbH").onchange=function(){setLayout(false);};
+function applyMeta(){var t=document.getElementById("cbType").checked;var c=document.getElementById("cbComments").checked;var a=document.querySelectorAll(".meta-type"),b=document.querySelectorAll(".meta-comments");for(var i=0;i<a.length;i++)a[i].style.display=t?"":"none";for(var i=0;i<b.length;i++){b[i].style.display=c?"":"none";var base=parseFloat(b[i].getAttribute("data-y")),dy=parseFloat(b[i].getAttribute("data-dy"));b[i].setAttribute("y",t?(base+dy):base);}}
+applyMeta();
+</script></body></html>
